@@ -1,0 +1,8 @@
+#  No space left on device on one of our standalone Docker worker nodes
+
+$ df -h /var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1    100G   48G   52G  48% /var/lib/docker
+
+$ touch /var/lib/docker/test.txt
+touch: cannot touch '/var/lib/docker/test.txt': No space left on device

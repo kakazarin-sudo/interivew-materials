@@ -1,0 +1,166 @@
+15:30:00.105 | INFO  | trace=sys-boot-0001     | search-facade ready version=2.14.3 listen=0.0.0.0:8080 upstream=es-coord:9200 indices=[chat_messages_v2]
+15:30:00.412 | INFO  | trace=sys-cfg-0014      | feature flags loaded from config-server flags=18 query_rewrite=true acl_filter=true highlight=false
+15:30:00.512 | INFO  | trace=sys-upstream-0001 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=18ms (cached for 10s)
+15:30:01.014 | INFO  | trace=sys-idx-1         | indexing job started source=postgres-cdc partition=msgs_eu_a batch_size=500
+15:30:01.220 | DEBUG | trace=sys-cache-0044    | query result cache stats hits=18211 misses=812 hit_ratio=0.957 size=4096
+15:30:01.812 | DEBUG | trace=sys-idx-1         | bulk indexing batch built docs=487 payload_size=312KB target=chat_messages_v2
+15:30:02.418 | DEBUG | trace=sys-idx-1         | upstream POST /chat_messages_v2/_bulk -> 200 took=601ms ok=487 errors=0
+15:30:02.901 | INFO  | trace=sys-idx-1         | indexing job completed source=postgres-cdc partition=msgs_eu_a docs_indexed=487 elapsed=1887ms
+15:30:03.110 | DEBUG | trace=sys-pool-0301     | upstream http client pool active=2 idle=18 max=64 waiting=0 target=es-coord
+15:30:04.510 | INFO  | trace=sys-mtr-0001      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=82ms
+15:30:05.012 | DEBUG | trace=sys-cache-0045    | query result cache eviction triggered evicted=64 reason=LRU
+15:30:06.030 | INFO  | trace=4e8c5b2d          | POST /v1/search received q="quarterly review" tenant=acme user_id=2199 limit=20
+15:30:06.032 | DEBUG | trace=4e8c5b2d          | input validation ok q_len=16 fields=[body,title]
+15:30:06.034 | DEBUG | trace=4e8c5b2d          | building DSL query type=match_phrase target=chat_messages_v2 boosts=[title:1.5,body:1.0] acl_filter=tenant:acme
+15:30:06.036 | DEBUG | trace=4e8c5b2d          | query cache miss key="acme|match_phrase|quarterly_review|20"
+15:30:06.038 | DEBUG | trace=4e8c5b2d          | upstream POST /chat_messages_v2/_search timeout=2500ms
+15:30:06.115 | DEBUG | trace=4e8c5b2d          | upstream response 200 took=72ms hits=7 timed_out=false
+15:30:06.117 | DEBUG | trace=4e8c5b2d          | post-processing: applying ACL filter (kept=7/7), trimming to limit=20
+15:30:06.118 | INFO  | trace=4e8c5b2d          | responded 200 OK upstream=api-service hit_count=7 latency_total=88ms
+15:30:07.020 | DEBUG | trace=sys-cache-0046    | query result cache put key="acme|match_phrase|quarterly_review|20" ttl=60s size_after=4097
+15:30:08.110 | DEBUG | trace=sys-pool-0302     | upstream http client pool active=1 idle=19 max=64 waiting=0 target=es-coord
+15:30:09.018 | INFO  | trace=sys-bg-0102       | acl-cache refresh tenant=acme groups_loaded=412 elapsed=44ms
+15:30:09.512 | INFO  | trace=sys-idx-2         | indexing job started source=postgres-cdc partition=msgs_eu_b batch_size=500
+15:30:10.014 | INFO  | trace=sys-upstream-0002 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=21ms (cached for 10s)
+15:30:10.412 | DEBUG | trace=sys-idx-2         | bulk indexing batch built docs=388 payload_size=248KB target=chat_messages_v2
+15:30:10.792 | DEBUG | trace=sys-idx-2         | upstream POST /chat_messages_v2/_bulk -> 200 took=378ms ok=388 errors=0
+15:30:10.812 | INFO  | trace=sys-idx-2         | indexing job completed source=postgres-cdc partition=msgs_eu_b docs_indexed=388 elapsed=1300ms
+15:30:11.020 | DEBUG | trace=sys-cache-0047    | query result cache stats hits=18302 misses=820 hit_ratio=0.957 size=4097
+15:30:12.075 | INFO  | trace=a3f9c2b0          | POST /v1/search received q="annual budget" tenant=acme user_id=8821 limit=20
+15:30:12.077 | DEBUG | trace=a3f9c2b0          | input validation ok q_len=13 fields=[body,title]
+15:30:12.078 | DEBUG | trace=a3f9c2b0          | building DSL query type=match_phrase target=chat_messages_v2 boosts=[title:1.5,body:1.0] acl_filter=tenant:acme
+15:30:12.080 | DEBUG | trace=a3f9c2b0          | query cache miss key="acme|match_phrase|annual_budget|20"
+15:30:12.082 | DEBUG | trace=a3f9c2b0          | upstream POST /chat_messages_v2/_search timeout=2500ms
+15:30:12.175 | DEBUG | trace=a3f9c2b0          | upstream response 200 took=88ms hits=3 timed_out=false
+15:30:12.177 | DEBUG | trace=a3f9c2b0          | post-processing: applying ACL filter (kept=3/3), trimming to limit=20
+15:30:12.179 | INFO  | trace=a3f9c2b0          | responded 200 OK upstream=api-service hit_count=3 latency_total=104ms
+15:30:13.020 | DEBUG | trace=sys-cache-0048    | query result cache put key="acme|match_phrase|annual_budget|20" ttl=60s size_after=4098
+15:30:13.520 | DEBUG | trace=sys-pool-0303     | upstream http client pool active=2 idle=18 max=64 waiting=0 target=es-coord
+15:30:14.510 | INFO  | trace=sys-mtr-0002      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=78ms
+15:30:15.012 | INFO  | trace=sys-bg-0103       | tenant config refresh ok tenants_loaded=42 elapsed=21ms
+15:30:16.018 | DEBUG | trace=sys-jvm-0212      | gc young pause collected=24MB elapsed=8ms heap_after=128MB/512MB
+15:30:17.512 | INFO  | trace=sys-bg-0104       | dictionary reload (synonyms) en_us synonyms_count=2188 elapsed=92ms
+15:30:18.012 | DEBUG | trace=sys-cache-0049    | query result cache stats hits=18411 misses=841 hit_ratio=0.956 size=4098
+15:30:19.018 | INFO  | trace=sys-bg-0105       | dead-letter queue check pending=0 reprocessed=0
+15:30:20.014 | INFO  | trace=sys-upstream-0003 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=19ms (cached for 10s)
+15:30:21.018 | INFO  | trace=sys-idx-3         | indexing job started source=postgres-cdc partition=msgs_eu_c batch_size=500
+15:30:21.612 | DEBUG | trace=sys-idx-3         | bulk indexing batch built docs=412 payload_size=261KB target=chat_messages_v2
+15:30:22.118 | DEBUG | trace=sys-idx-3         | upstream POST /chat_messages_v2/_bulk -> 200 took=504ms ok=412 errors=0
+15:30:22.418 | INFO  | trace=sys-idx-3         | indexing job completed source=postgres-cdc partition=msgs_eu_c docs_indexed=412 elapsed=1400ms
+15:30:23.014 | DEBUG | trace=sys-jvm-0213      | gc young pause collected=28MB elapsed=9ms heap_after=132MB/512MB
+15:30:24.510 | INFO  | trace=sys-mtr-0003      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=80ms
+15:30:25.018 | DEBUG | trace=sys-cache-0050    | query result cache eviction triggered evicted=72 reason=LRU
+15:30:26.020 | INFO  | trace=sys-bg-0106       | acl-cache refresh tenant=acme groups_loaded=412 elapsed=41ms
+15:30:27.330 | INFO  | trace=a3f9c2b2          | POST /v1/search received q="kickoff notes" tenant=acme user_id=8821 limit=20
+15:30:27.332 | DEBUG | trace=a3f9c2b2          | input validation ok q_len=13 fields=[body,title]
+15:30:27.334 | DEBUG | trace=a3f9c2b2          | building DSL query type=match_phrase target=chat_messages_v2 boosts=[title:1.5,body:1.0] acl_filter=tenant:acme
+15:30:27.336 | DEBUG | trace=a3f9c2b2          | query cache miss key="acme|match_phrase|kickoff_notes|20"
+15:30:27.338 | DEBUG | trace=a3f9c2b2          | upstream POST /chat_messages_v2/_search timeout=2500ms
+15:30:27.435 | DEBUG | trace=a3f9c2b2          | upstream response 200 took=92ms hits=1 timed_out=false
+15:30:27.437 | DEBUG | trace=a3f9c2b2          | post-processing: applying ACL filter (kept=1/1), trimming to limit=20
+15:30:27.439 | INFO  | trace=a3f9c2b2          | responded 200 OK upstream=api-service hit_count=1 latency_total=109ms
+15:30:28.014 | DEBUG | trace=sys-cache-0051    | query result cache put key="acme|match_phrase|kickoff_notes|20" ttl=60s size_after=4099
+15:30:29.020 | DEBUG | trace=sys-pool-0304     | upstream http client pool active=2 idle=18 max=64 waiting=0 target=es-coord
+15:30:30.014 | DEBUG | trace=sys-jvm-0214      | gc young pause collected=22MB elapsed=7ms heap_after=128MB/512MB
+15:30:30.512 | INFO  | trace=sys-upstream-0004 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=22ms (cached for 10s)
+15:30:31.020 | INFO  | trace=sys-bg-0107       | dead-letter queue check pending=0 reprocessed=0
+15:30:32.018 | INFO  | trace=sys-idx-4         | indexing job started source=postgres-cdc partition=msgs_eu_d batch_size=500
+15:30:32.612 | DEBUG | trace=sys-idx-4         | bulk indexing batch built docs=312 payload_size=198KB target=chat_messages_v2
+15:30:33.118 | DEBUG | trace=sys-idx-4         | upstream POST /chat_messages_v2/_bulk -> 200 took=504ms ok=312 errors=0
+15:30:33.418 | INFO  | trace=sys-idx-4         | indexing job completed source=postgres-cdc partition=msgs_eu_d docs_indexed=312 elapsed=1400ms
+15:30:34.012 | DEBUG | trace=sys-cache-0052    | query result cache stats hits=18602 misses=861 hit_ratio=0.956 size=4099
+15:30:34.510 | INFO  | trace=sys-mtr-0004      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=78ms
+15:30:36.018 | INFO  | trace=sys-bg-0108       | tenant config refresh ok tenants_loaded=42 elapsed=20ms
+15:30:38.012 | DEBUG | trace=sys-pool-0305     | upstream http client pool active=1 idle=19 max=64 waiting=0 target=es-coord
+15:30:40.014 | INFO  | trace=sys-upstream-0005 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=20ms (cached for 10s)
+15:30:41.020 | DEBUG | trace=sys-cache-0053    | query result cache stats hits=18715 misses=872 hit_ratio=0.955 size=4099
+15:30:42.022 | INFO  | trace=a3f9c2b1          | POST /v1/search received q="annual report" tenant=acme user_id=8821 limit=20
+15:30:42.024 | DEBUG | trace=a3f9c2b1          | input validation ok q_len=13 fields=[body,title]
+15:30:42.026 | DEBUG | trace=a3f9c2b1          | building DSL query type=match_phrase target=chat_messages_v2 boosts=[title:1.5,body:1.0] acl_filter=tenant:acme
+15:30:42.028 | DEBUG | trace=a3f9c2b1          | query cache miss key="acme|match_phrase|annual_report|20"
+15:30:42.030 | DEBUG | trace=a3f9c2b1          | upstream POST /chat_messages_v2/_search timeout=2500ms
+15:30:42.078 | ERROR | trace=a3f9c2b1          | upstream response 500 took=46ms body={"error":{"type":"search_phase_execution_exception","reason":"all shards failed","root_cause":[{"type":"corrupt_index_exception","reason":"CompoundFileDirectory(_1a2b.cfs): file _1a2b.cfs is corrupted","index":"chat_messages_v2","shard":"3"}]},"status":500}
+15:30:42.080 | ERROR | trace=a3f9c2b1          | search aborted: upstream returned non-retryable error type=corrupt_index_exception index=chat_messages_v2 shard=3
+15:30:42.082 | ERROR | trace=a3f9c2b1          | responded 500 Internal Server Error upstream=api-service body={"error":"upstream_search_failure","cause":"corrupt_index_exception","retryable":false} latency_total=60ms
+15:30:42.512 | WARN  | trace=sys-mtr-alert-001 | error rate threshold breached endpoint=/v1/search 5xx_in_last_60s=1 baseline=0
+15:30:43.020 | DEBUG | trace=sys-pool-0306     | upstream http client pool active=1 idle=19 max=64 waiting=0 target=es-coord
+15:30:44.014 | DEBUG | trace=sys-jvm-0215      | gc young pause collected=26MB elapsed=8ms heap_after=130MB/512MB
+15:30:45.020 | INFO  | trace=sys-upstream-0006 | upstream healthcheck GET /_cluster/health -> 200 status=YELLOW took=88ms unassigned_shards=1 (cached for 10s)
+15:30:45.022 | WARN  | trace=sys-upstream-0006 | upstream cluster degraded status=YELLOW prev=GREEN — search results may be incomplete
+15:30:46.018 | INFO  | trace=sys-bg-0109       | acl-cache refresh tenant=acme groups_loaded=412 elapsed=42ms
+15:30:47.532 | INFO  | trace=4e8c5b2d          | POST /v1/search received q="quarterly review" tenant=acme user_id=2199 limit=20
+15:30:47.534 | DEBUG | trace=4e8c5b2d          | input validation ok q_len=16 fields=[body,title]
+15:30:47.536 | DEBUG | trace=4e8c5b2d          | building DSL query type=match_phrase target=chat_messages_v2 boosts=[title:1.5,body:1.0] acl_filter=tenant:acme
+15:30:47.538 | DEBUG | trace=4e8c5b2d          | query cache hit key="acme|match_phrase|quarterly_review|20" age=41s
+15:30:47.540 | DEBUG | trace=4e8c5b2d          | post-processing: applying ACL filter on cached result (kept=7/7)
+15:30:47.629 | INFO  | trace=4e8c5b2d          | responded 200 OK upstream=api-service hit_count=7 latency_total=97ms cache=hit
+15:30:48.020 | DEBUG | trace=sys-cache-0054    | query result cache stats hits=18712 misses=874 hit_ratio=0.955 size=4099
+15:30:49.018 | INFO  | trace=sys-bg-0110       | dead-letter queue check pending=0 reprocessed=0
+15:30:50.020 | DEBUG | trace=sys-jvm-0216      | gc young pause collected=24MB elapsed=8ms heap_after=128MB/512MB
+15:30:51.018 | INFO  | trace=sys-mtr-0005      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=80ms
+15:30:52.020 | DEBUG | trace=sys-pool-0307     | upstream http client pool active=2 idle=18 max=64 waiting=0 target=es-coord
+15:30:53.014 | INFO  | trace=sys-bg-0111       | dictionary reload (stopwords) en_us count=412 elapsed=18ms
+15:30:55.018 | INFO  | trace=sys-idx-5         | indexing job started source=postgres-cdc partition=msgs_eu_a batch_size=500
+15:30:55.512 | INFO  | trace=sys-upstream-0007 | upstream healthcheck GET /_cluster/health -> 200 status=YELLOW took=92ms unassigned_shards=1 (cached for 10s)
+15:30:55.612 | DEBUG | trace=sys-idx-5         | bulk indexing batch built docs=388 payload_size=248KB target=chat_messages_v2
+15:30:56.118 | DEBUG | trace=sys-idx-5         | upstream POST /chat_messages_v2/_bulk -> 200 took=505ms ok=388 errors=0
+15:30:56.418 | INFO  | trace=sys-idx-5         | indexing job completed source=postgres-cdc partition=msgs_eu_a docs_indexed=388 elapsed=1400ms
+15:30:57.014 | DEBUG | trace=sys-jvm-0217      | gc young pause collected=22MB elapsed=8ms heap_after=128MB/512MB
+15:30:58.020 | INFO  | trace=sys-bg-0112       | acl-cache refresh tenant=acme groups_loaded=412 elapsed=43ms
+15:31:00.014 | DEBUG | trace=sys-cache-0055    | query result cache stats hits=18801 misses=898 hit_ratio=0.954 size=4101
+15:31:01.014 | INFO  | trace=sys-mtr-0006      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=78ms
+15:31:03.018 | DEBUG | trace=sys-pool-0308     | upstream http client pool active=1 idle=19 max=64 waiting=0 target=es-coord
+15:31:05.512 | INFO  | trace=sys-upstream-0008 | upstream healthcheck GET /_cluster/health -> 200 status=YELLOW took=84ms unassigned_shards=1 (cached for 10s)
+15:31:06.020 | INFO  | trace=sys-bg-0113       | dead-letter queue check pending=0 reprocessed=0
+15:31:07.014 | DEBUG | trace=sys-jvm-0218      | gc young pause collected=26MB elapsed=8ms heap_after=130MB/512MB
+15:31:09.018 | INFO  | trace=sys-idx-6         | indexing job started source=postgres-cdc partition=msgs_eu_b batch_size=500
+15:31:09.612 | DEBUG | trace=sys-idx-6         | bulk indexing batch built docs=312 payload_size=198KB target=chat_messages_v2
+15:31:10.118 | DEBUG | trace=sys-idx-6         | upstream POST /chat_messages_v2/_bulk -> 200 took=504ms ok=312 errors=0
+15:31:10.418 | INFO  | trace=sys-idx-6         | indexing job completed source=postgres-cdc partition=msgs_eu_b docs_indexed=312 elapsed=1400ms
+15:31:11.014 | DEBUG | trace=sys-cache-0056    | query result cache eviction triggered evicted=84 reason=LRU
+15:31:12.020 | INFO  | trace=sys-bg-0114       | tenant config refresh ok tenants_loaded=42 elapsed=22ms
+15:31:14.020 | DEBUG | trace=sys-pool-0309     | upstream http client pool active=2 idle=18 max=64 waiting=0 target=es-coord
+15:31:15.512 | INFO  | trace=sys-upstream-0009 | upstream healthcheck GET /_cluster/health -> 200 status=YELLOW took=80ms unassigned_shards=1 (cached for 10s)
+15:31:16.018 | INFO  | trace=sys-mtr-0007      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=80ms
+15:31:17.018 | DEBUG | trace=sys-jvm-0219      | gc young pause collected=24MB elapsed=8ms heap_after=128MB/512MB
+15:31:18.075 | INFO  | trace=a3f9c2b0          | POST /v1/search received q="annual budget" tenant=acme user_id=8821 limit=20
+15:31:18.077 | DEBUG | trace=a3f9c2b0          | input validation ok q_len=13 fields=[body,title]
+15:31:18.079 | DEBUG | trace=a3f9c2b0          | query cache hit key="acme|match_phrase|annual_budget|20" age=66s
+15:31:18.081 | DEBUG | trace=a3f9c2b0          | post-processing: applying ACL filter on cached result (kept=3/3)
+15:31:18.179 | INFO  | trace=a3f9c2b0          | responded 200 OK upstream=api-service hit_count=3 latency_total=104ms cache=hit
+15:31:19.020 | INFO  | trace=sys-bg-0115       | acl-cache refresh tenant=acme groups_loaded=412 elapsed=42ms
+15:31:21.014 | DEBUG | trace=sys-cache-0057    | query result cache stats hits=18901 misses=901 hit_ratio=0.954 size=4017
+15:31:23.020 | DEBUG | trace=sys-pool-0310     | upstream http client pool active=1 idle=19 max=64 waiting=0 target=es-coord
+15:31:25.512 | INFO  | trace=sys-upstream-0010 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=24ms unassigned_shards=0 (cached for 10s)
+15:31:25.514 | INFO  | trace=sys-upstream-0010 | upstream cluster recovered status=GREEN prev=YELLOW
+15:31:26.014 | DEBUG | trace=sys-jvm-0220      | gc young pause collected=22MB elapsed=7ms heap_after=126MB/512MB
+15:31:27.020 | INFO  | trace=sys-mtr-0008      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=78ms
+15:31:29.018 | INFO  | trace=sys-bg-0116       | dead-letter queue check pending=0 reprocessed=0
+15:31:31.020 | INFO  | trace=sys-bg-0117       | tenant config refresh ok tenants_loaded=42 elapsed=21ms
+15:31:32.018 | INFO  | trace=sys-idx-7         | indexing job started source=postgres-cdc partition=msgs_eu_c batch_size=500
+15:31:32.612 | DEBUG | trace=sys-idx-7         | bulk indexing batch built docs=412 payload_size=261KB target=chat_messages_v2
+15:31:33.118 | DEBUG | trace=sys-idx-7         | upstream POST /chat_messages_v2/_bulk -> 200 took=504ms ok=412 errors=0
+15:31:33.418 | INFO  | trace=sys-idx-7         | indexing job completed source=postgres-cdc partition=msgs_eu_c docs_indexed=412 elapsed=1400ms
+15:31:34.014 | DEBUG | trace=sys-cache-0058    | query result cache stats hits=19012 misses=921 hit_ratio=0.954 size=4018
+15:31:35.512 | INFO  | trace=sys-upstream-0011 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=18ms (cached for 10s)
+15:31:36.018 | DEBUG | trace=sys-jvm-0221      | gc young pause collected=24MB elapsed=8ms heap_after=128MB/512MB
+15:31:38.020 | INFO  | trace=sys-bg-0118       | acl-cache refresh tenant=acme groups_loaded=412 elapsed=41ms
+15:31:40.018 | DEBUG | trace=sys-pool-0311     | upstream http client pool active=2 idle=18 max=64 waiting=0 target=es-coord
+15:31:42.018 | DEBUG | trace=sys-cache-0059    | query result cache stats hits=19120 misses=940 hit_ratio=0.953 size=4019
+15:31:43.020 | INFO  | trace=sys-mtr-0009      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=80ms
+15:31:45.512 | INFO  | trace=sys-upstream-0012 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=20ms (cached for 10s)
+15:31:46.018 | DEBUG | trace=sys-jvm-0222      | gc young pause collected=26MB elapsed=8ms heap_after=130MB/512MB
+15:31:47.020 | INFO  | trace=sys-bg-0119       | dead-letter queue check pending=0 reprocessed=0
+15:31:49.020 | INFO  | trace=sys-bg-0120       | tenant config refresh ok tenants_loaded=42 elapsed=22ms
+15:31:50.018 | INFO  | trace=sys-idx-8         | indexing job started source=postgres-cdc partition=msgs_eu_d batch_size=500
+15:31:50.612 | DEBUG | trace=sys-idx-8         | bulk indexing batch built docs=288 payload_size=183KB target=chat_messages_v2
+15:31:51.118 | DEBUG | trace=sys-idx-8         | upstream POST /chat_messages_v2/_bulk -> 200 took=504ms ok=288 errors=0
+15:31:51.418 | INFO  | trace=sys-idx-8         | indexing job completed source=postgres-cdc partition=msgs_eu_d docs_indexed=288 elapsed=1400ms
+15:31:52.014 | DEBUG | trace=sys-cache-0060    | query result cache stats hits=19211 misses=961 hit_ratio=0.952 size=4020
+15:31:54.018 | DEBUG | trace=sys-pool-0312     | upstream http client pool active=1 idle=19 max=64 waiting=0 target=es-coord
+15:31:55.512 | INFO  | trace=sys-upstream-0013 | upstream healthcheck GET /_cluster/health -> 200 status=GREEN took=18ms (cached for 10s)
+15:31:56.014 | DEBUG | trace=sys-jvm-0223      | gc young pause collected=22MB elapsed=8ms heap_after=128MB/512MB
+15:31:57.020 | INFO  | trace=sys-mtr-0010      | metrics flush ok exporter=otlp endpoint=otel-collector:4317 metrics=42 elapsed=78ms
+15:31:58.018 | INFO  | trace=sys-bg-0121       | acl-cache refresh tenant=acme groups_loaded=412 elapsed=43ms
+15:31:59.020 | DEBUG | trace=sys-cache-0061    | query result cache eviction triggered evicted=58 reason=LRU
+15:32:00.014 | INFO  | trace=sys-bg-0122       | dead-letter queue check pending=0 reprocessed=0

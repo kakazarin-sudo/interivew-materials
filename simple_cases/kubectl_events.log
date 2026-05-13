@@ -1,0 +1,10 @@
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  3m                 default-scheduler  Successfully assigned default/my-node-app to ip-10-0-1-55
+  Normal   Pulled     2m40s              kubelet            Successfully pulled image "node-app:v2"
+  Normal   Created    2m40s              kubelet            Created container node-app
+  Normal   Started    2m39s              kubelet            Started container node-app
+  Warning  Unhealthy  40s (x3 over 60s)  kubelet            Liveness probe failed: HTTP probe failed with statuscode: 504
+  Normal   Killing    40s                kubelet            Container node-app failed liveness probe, will be restarted
+  Warning  BackOff    10s (x2 over 30s)  kubelet            Back-off restarting failed container

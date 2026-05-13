@@ -1,0 +1,242 @@
+{"ts":"15:30:00.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0001","msg":"liveness probe ok","db_pool":{"active":4,"idle":16,"max":20,"waiting":0}}
+{"ts":"15:30:00.310","level":"INFO","logger":"c.acme.api.Bootstrap","trace":"sys-cfg-0042","msg":"feature flags reloaded from config-server","flags_count":47,"checksum":"f4a91c"}
+{"ts":"15:30:00.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0091","msg":"hikari pool snapshot","db_pool":{"active":3,"idle":17,"max":20,"waiting":0}}
+{"ts":"15:30:01.495","level":"INFO","logger":"c.acme.api.ChatController","trace":"f0d1a4c9","msg":"GET /api/v1/chats?user_id=8821","user_id":8821,"remote":"ws-connector-3"}
+{"ts":"15:30:01.498","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"f0d1a4c9","msg":"SELECT id, title, last_msg_id FROM chats WHERE user_id=? executed in 6ms","rows":12}
+{"ts":"15:30:01.500","level":"INFO","logger":"c.acme.api.ChatController","trace":"f0d1a4c9","msg":"responded","status":200,"latency_ms":7}
+{"ts":"15:30:02.044","level":"INFO","logger":"c.acme.api.MessageController","trace":"c8a1e5f6","msg":"POST /api/v1/messages","chat_id":99,"user_id":8821,"payload_size":118}
+{"ts":"15:30:02.048","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"c8a1e5f6","msg":"membership check ok","chat_id":99,"user_id":8821,"latency_ms":2}
+{"ts":"15:30:02.052","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"c8a1e5f6","msg":"SELECT readonly FROM chats WHERE id=? executed in 3ms","readonly":false}
+{"ts":"15:30:02.149","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"c8a1e5f6","msg":"INSERT INTO messages(...) RETURNING id executed in 92ms","msg_id":8812}
+{"ts":"15:30:02.155","level":"INFO","logger":"c.acme.api.MessageController","trace":"c8a1e5f6","msg":"responded","status":201,"latency_ms":111}
+{"ts":"15:30:03.806","level":"INFO","logger":"c.acme.api.ChatController","trace":"9f3e2a8c","msg":"POST /api/v1/chats/21/read","chat_id":21,"user_id":4471,"last_msg":8810}
+{"ts":"15:30:03.847","level":"DEBUG","logger":"c.acme.api.repo.ReadStateRepo","trace":"9f3e2a8c","msg":"UPSERT read_state executed in 38ms"}
+{"ts":"15:30:03.849","level":"INFO","logger":"c.acme.api.ChatController","trace":"9f3e2a8c","msg":"responded","status":204,"latency_ms":43}
+{"ts":"15:30:04.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0002","msg":"liveness probe ok","db_pool":{"active":4,"idle":16,"max":20,"waiting":0}}
+{"ts":"15:30:05.499","level":"INFO","logger":"c.acme.api.svc.SearchClient","trace":"sys-cb-0001","msg":"circuit-breaker state=CLOSED target=search-facade success_rate=99.7%"}
+{"ts":"15:30:06.018","level":"INFO","logger":"c.acme.api.SearchController","trace":"4e8c5b2d","msg":"GET /api/v1/search?q=quarterly+review","user_id":2199,"q_len":16}
+{"ts":"15:30:06.022","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"4e8c5b2d","msg":"permission check ok","scope":"search:read","latency_ms":2}
+{"ts":"15:30:06.025","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"4e8c5b2d","msg":"calling search-facade GET /search?q=...","timeout_ms":3000}
+{"ts":"15:30:06.121","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"4e8c5b2d","msg":"search-facade response","status":200,"hit_count":7,"latency_ms":94}
+{"ts":"15:30:06.128","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"4e8c5b2d","msg":"SELECT id, body, ts FROM messages WHERE id IN (?,?,...) executed in 6ms","rows":7}
+{"ts":"15:30:06.131","level":"INFO","logger":"c.acme.api.SearchController","trace":"4e8c5b2d","msg":"responded","status":200,"latency_ms":113}
+{"ts":"15:30:07.310","level":"INFO","logger":"c.acme.api.AuthController","trace":"b7e4d090","msg":"POST /api/v1/login","email_hash":"a1ce..1188"}
+{"ts":"15:30:07.395","level":"DEBUG","logger":"c.acme.api.repo.UserRepo","trace":"b7e4d090","msg":"SELECT id, status, password_hash FROM users WHERE email=? executed in 81ms","rows":1,"status":"ACTIVE"}
+{"ts":"15:30:07.399","level":"INFO","logger":"c.acme.api.AuthController","trace":"b7e4d090","msg":"login ok, session issued","user_id":1188,"status":200,"latency_ms":89}
+{"ts":"15:30:08.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0003","msg":"liveness probe ok","db_pool":{"active":3,"idle":17,"max":20,"waiting":0}}
+{"ts":"15:30:09.001","level":"WARN","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0004","msg":"slow liveness probe","latency_ms":402,"db_pool":{"active":12,"idle":8,"max":20,"waiting":0}}
+{"ts":"15:30:09.910","level":"INFO","logger":"c.acme.api.ChatController","trace":"6d9a3f1e","msg":"GET /api/v1/chats/18/messages?limit=50","chat_id":18,"user_id":6650}
+{"ts":"15:30:09.918","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"6d9a3f1e","msg":"membership check ok","chat_id":18,"user_id":6650,"latency_ms":3}
+{"ts":"15:30:09.980","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"6d9a3f1e","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 50 executed in 58ms","rows":50}
+{"ts":"15:30:09.983","level":"INFO","logger":"c.acme.api.ChatController","trace":"6d9a3f1e","msg":"responded","status":200,"latency_ms":75}
+{"ts":"15:30:10.418","level":"WARN","logger":"c.acme.api.svc.RateLimiter","trace":"sys-rl-0007","msg":"rate-limit bucket near capacity","route":"/api/v1/search","tokens_left":3,"capacity":50,"window":"1m"}
+{"ts":"15:30:11.040","level":"INFO","logger":"c.acme.api.MessageController","trace":"8b2e7c4a","msg":"POST /api/v1/messages","chat_id":18,"user_id":6650,"payload_size":204}
+{"ts":"15:30:11.045","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"8b2e7c4a","msg":"membership check ok","chat_id":18,"user_id":6650,"latency_ms":3}
+{"ts":"15:30:11.048","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"8b2e7c4a","msg":"SELECT readonly FROM chats WHERE id=? executed in 2ms","readonly":false}
+{"ts":"15:30:11.115","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"8b2e7c4a","msg":"INSERT INTO messages(...) RETURNING id executed in 64ms","msg_id":8813}
+{"ts":"15:30:11.118","level":"INFO","logger":"c.acme.api.MessageController","trace":"8b2e7c4a","msg":"responded","status":201,"latency_ms":92}
+{"ts":"15:30:12.060","level":"INFO","logger":"c.acme.api.SearchController","trace":"a3f9c2b0","msg":"GET /api/v1/search?q=annual+budget","user_id":8821,"q_len":13}
+{"ts":"15:30:12.064","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"a3f9c2b0","msg":"permission check ok","scope":"search:read","latency_ms":2}
+{"ts":"15:30:12.067","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"a3f9c2b0","msg":"calling search-facade GET /search?q=...","timeout_ms":3000}
+{"ts":"15:30:12.183","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"a3f9c2b0","msg":"search-facade response","status":200,"hit_count":3,"latency_ms":114}
+{"ts":"15:30:12.190","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"a3f9c2b0","msg":"SELECT id, body, ts FROM messages WHERE id IN (?,?,?) executed in 4ms","rows":3}
+{"ts":"15:30:12.194","level":"INFO","logger":"c.acme.api.SearchController","trace":"a3f9c2b0","msg":"responded","status":200,"latency_ms":134}
+{"ts":"15:30:13.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0005","msg":"liveness probe ok","db_pool":{"active":5,"idle":15,"max":20,"waiting":0}}
+{"ts":"15:30:14.025","level":"INFO","logger":"c.acme.api.SearchController","trace":"e2b8d3a5","msg":"GET /api/v1/search?q=press+release","user_id":7702,"q_len":13}
+{"ts":"15:30:14.028","level":"WARN","logger":"c.acme.api.svc.RateLimiter","trace":"e2b8d3a5","msg":"rate-limit exceeded","route":"/api/v1/search","user_id":7702,"limit":"50/min","retry_after":"30s"}
+{"ts":"15:30:14.030","level":"WARN","logger":"c.acme.api.SearchController","trace":"e2b8d3a5","msg":"responded","status":429,"latency_ms":5}
+{"ts":"15:30:15.555","level":"INFO","logger":"c.acme.api.MessageController","trace":"c8a1e5f8","msg":"POST /api/v1/messages","chat_id":42,"user_id":8821,"payload_size":156}
+{"ts":"15:30:15.560","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"c8a1e5f8","msg":"membership check ok","chat_id":42,"user_id":8821,"latency_ms":3}
+{"ts":"15:30:15.563","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"c8a1e5f8","msg":"SELECT readonly FROM chats WHERE id=? executed in 2ms","readonly":false}
+{"ts":"15:30:15.654","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"c8a1e5f8","msg":"INSERT INTO messages(...) RETURNING id executed in 88ms","msg_id":8814}
+{"ts":"15:30:15.658","level":"INFO","logger":"c.acme.api.MessageController","trace":"c8a1e5f8","msg":"responded","status":201,"latency_ms":103}
+{"ts":"15:30:16.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0092","msg":"hikari pool snapshot","db_pool":{"active":7,"idle":13,"max":20,"waiting":0}}
+{"ts":"15:30:17.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0006","msg":"liveness probe ok","db_pool":{"active":6,"idle":14,"max":20,"waiting":0}}
+{"ts":"15:30:17.860","level":"INFO","logger":"c.acme.api.ChatController","trace":"d4c7b9e1","msg":"GET /api/v1/chats?user_id=8821","user_id":8821,"if_none_match":"W/\"chats-8821-v17\""}
+{"ts":"15:30:17.862","level":"DEBUG","logger":"c.acme.api.svc.EtagCache","trace":"d4c7b9e1","msg":"etag matches, returning 304"}
+{"ts":"15:30:17.864","level":"INFO","logger":"c.acme.api.ChatController","trace":"d4c7b9e1","msg":"responded","status":304,"latency_ms":4}
+{"ts":"15:30:18.510","level":"INFO","logger":"c.acme.api.AuthController","trace":"b7e4d091","msg":"POST /api/v1/register","email_hash":"3f08..b0b1","display_name":"Bob N."}
+{"ts":"15:30:18.515","level":"DEBUG","logger":"c.acme.api.svc.ValidationSvc","trace":"b7e4d091","msg":"input validated","email_format":"ok","password_strength":"ok"}
+{"ts":"15:30:18.605","level":"DEBUG","logger":"c.acme.api.repo.UserRepo","trace":"b7e4d091","msg":"SELECT id, status FROM users WHERE email=? executed in 88ms","rows":1,"status":"DEACTIVATED"}
+{"ts":"15:30:18.608","level":"WARN","logger":"c.acme.api.AuthController","trace":"b7e4d091","msg":"register rejected: email already exists","status":409,"latency_ms":98}
+{"ts":"15:30:19.501","level":"INFO","logger":"c.acme.api.svc.JwksRotator","trace":"sys-bg-api-0003","msg":"JWKS rotation requested by config-server"}
+{"ts":"15:30:19.555","level":"INFO","logger":"c.acme.api.svc.JwksRotator","trace":"sys-bg-api-0003","msg":"JWKS rotated ok new_kid=k_2026_0508_1530 active_kids=4"}
+{"ts":"15:30:20.030","level":"INFO","logger":"c.acme.api.ChatController","trace":"f0d1a4c9","msg":"GET /api/v1/chats/12/messages?limit=20","chat_id":12,"user_id":8821}
+{"ts":"15:30:20.034","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"f0d1a4c9","msg":"membership check ok","chat_id":12,"user_id":8821,"latency_ms":3}
+{"ts":"15:30:20.085","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"f0d1a4c9","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 20 executed in 47ms","rows":20}
+{"ts":"15:30:20.088","level":"INFO","logger":"c.acme.api.ChatController","trace":"f0d1a4c9","msg":"responded","status":200,"latency_ms":58}
+{"ts":"15:30:21.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0007","msg":"liveness probe ok","db_pool":{"active":4,"idle":16,"max":20,"waiting":0}}
+{"ts":"15:30:22.018","level":"WARN","logger":"c.acme.api.repo.MessageRepo","trace":"sys-slow-q-0044","msg":"slow query detected","query":"SELECT count(*) FROM messages WHERE chat_id=? AND ts>?","duration_ms":812,"chat_id":177}
+{"ts":"15:30:23.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0008","msg":"liveness probe ok","db_pool":{"active":5,"idle":15,"max":20,"waiting":0}}
+{"ts":"15:30:24.011","level":"INFO","logger":"c.acme.api.svc.SearchClient","trace":"sys-cb-0002","msg":"circuit-breaker state=CLOSED target=search-facade success_rate=99.6%"}
+{"ts":"15:30:25.020","level":"INFO","logger":"c.acme.api.ChatController","trace":"6d9a3f1e","msg":"POST /api/v1/chats/18/read","chat_id":18,"user_id":6650,"last_msg":8813}
+{"ts":"15:30:25.058","level":"DEBUG","logger":"c.acme.api.repo.ReadStateRepo","trace":"6d9a3f1e","msg":"UPSERT read_state executed in 35ms"}
+{"ts":"15:30:25.060","level":"INFO","logger":"c.acme.api.ChatController","trace":"6d9a3f1e","msg":"responded","status":204,"latency_ms":42}
+{"ts":"15:30:26.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0009","msg":"liveness probe ok","db_pool":{"active":4,"idle":16,"max":20,"waiting":0}}
+{"ts":"15:30:27.310","level":"INFO","logger":"c.acme.api.SearchController","trace":"a3f9c2b2","msg":"GET /api/v1/search?q=kickoff+notes","user_id":8821,"q_len":13}
+{"ts":"15:30:27.314","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"a3f9c2b2","msg":"permission check ok","scope":"search:read","latency_ms":2}
+{"ts":"15:30:27.317","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"a3f9c2b2","msg":"calling search-facade GET /search?q=...","timeout_ms":3000}
+{"ts":"15:30:27.443","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"a3f9c2b2","msg":"search-facade response","status":200,"hit_count":1,"latency_ms":124}
+{"ts":"15:30:27.446","level":"INFO","logger":"c.acme.api.SearchController","trace":"a3f9c2b2","msg":"responded","status":200,"latency_ms":136}
+{"ts":"15:30:28.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0093","msg":"hikari pool snapshot","db_pool":{"active":12,"idle":8,"max":20,"waiting":0}}
+{"ts":"15:30:29.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0010","msg":"liveness probe ok","db_pool":{"active":11,"idle":9,"max":20,"waiting":0}}
+{"ts":"15:30:30.044","level":"WARN","logger":"c.acme.api.svc.HikariMonitor","trace":"sys-pool-0011","msg":"pool utilization above 50%","db_pool":{"active":13,"idle":7,"max":20,"waiting":0}}
+{"ts":"15:30:31.230","level":"INFO","logger":"c.acme.api.MessageController","trace":"9f3e2a8c","msg":"POST /api/v1/messages","chat_id":21,"user_id":4471,"payload_size":98}
+{"ts":"15:30:31.234","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"9f3e2a8c","msg":"membership check ok","chat_id":21,"user_id":4471,"latency_ms":3}
+{"ts":"15:30:31.237","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"9f3e2a8c","msg":"SELECT readonly FROM chats WHERE id=? executed in 2ms","readonly":false}
+{"ts":"15:30:31.314","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"9f3e2a8c","msg":"INSERT INTO messages(...) RETURNING id executed in 74ms","msg_id":8815}
+{"ts":"15:30:31.316","level":"INFO","logger":"c.acme.api.MessageController","trace":"9f3e2a8c","msg":"responded","status":201,"latency_ms":86}
+{"ts":"15:30:33.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0011","msg":"liveness probe ok","db_pool":{"active":12,"idle":8,"max":20,"waiting":0}}
+{"ts":"15:30:34.022","level":"INFO","logger":"c.acme.api.svc.PgListener","trace":"sys-bg-api-0004","msg":"received NOTIFY chat_invalidate channel","chat_id":18,"action":"member_added"}
+{"ts":"15:30:35.001","level":"WARN","logger":"c.acme.api.svc.HikariMonitor","trace":"sys-pool-0012","msg":"pool utilization above 60%","db_pool":{"active":15,"idle":5,"max":20,"waiting":0}}
+{"ts":"15:30:36.020","level":"INFO","logger":"c.acme.api.ChatController","trace":"6d9a3f1e","msg":"GET /api/v1/chats/18/messages?limit=50","chat_id":18,"user_id":6650}
+{"ts":"15:30:36.026","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"6d9a3f1e","msg":"membership check ok","chat_id":18,"user_id":6650,"latency_ms":3}
+{"ts":"15:30:36.090","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"6d9a3f1e","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 50 executed in 60ms","rows":50}
+{"ts":"15:30:36.094","level":"INFO","logger":"c.acme.api.ChatController","trace":"6d9a3f1e","msg":"responded","status":200,"latency_ms":74}
+{"ts":"15:30:37.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0012","msg":"liveness probe ok","db_pool":{"active":13,"idle":7,"max":20,"waiting":0}}
+{"ts":"15:30:38.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0094","msg":"hikari pool snapshot","db_pool":{"active":15,"idle":5,"max":20,"waiting":1}}
+{"ts":"15:30:39.001","level":"WARN","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0013","msg":"slow liveness probe","latency_ms":318,"db_pool":{"active":16,"idle":4,"max":20,"waiting":2}}
+{"ts":"15:30:40.055","level":"INFO","logger":"c.acme.api.ChatController","trace":"c8a1e5f6","msg":"GET /api/v1/chats/99/messages?limit=20","chat_id":99,"user_id":8821}
+{"ts":"15:30:40.060","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"c8a1e5f6","msg":"membership check ok","chat_id":99,"user_id":8821,"latency_ms":3}
+{"ts":"15:30:40.115","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"c8a1e5f6","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 20 executed in 51ms","rows":20}
+{"ts":"15:30:40.118","level":"INFO","logger":"c.acme.api.ChatController","trace":"c8a1e5f6","msg":"responded","status":200,"latency_ms":63}
+{"ts":"15:30:41.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0014","msg":"liveness probe ok","db_pool":{"active":14,"idle":6,"max":20,"waiting":0}}
+{"ts":"15:30:42.012","level":"INFO","logger":"c.acme.api.SearchController","trace":"a3f9c2b1","msg":"GET /api/v1/search?q=annual+report","user_id":8821,"q_len":13}
+{"ts":"15:30:42.016","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"a3f9c2b1","msg":"permission check ok","scope":"search:read","latency_ms":2}
+{"ts":"15:30:42.019","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"a3f9c2b1","msg":"calling search-facade GET /search?q=...","timeout_ms":3000}
+{"ts":"15:30:42.085","level":"ERROR","logger":"c.acme.api.svc.SearchClient","trace":"a3f9c2b1","msg":"search-facade returned error","status":500,"upstream_error":"corrupt_index_exception","latency_ms":63}
+{"ts":"15:30:42.087","level":"WARN","logger":"c.acme.api.SearchController","trace":"a3f9c2b1","msg":"SearchFacade failure handled by fallback: returning empty result with 404 to client","fallback":"SearchFallbackHandler#emptyOn5xx"}
+{"ts":"15:30:42.090","level":"INFO","logger":"c.acme.api.SearchController","trace":"a3f9c2b1","msg":"responded","status":404,"latency_ms":78,"hit_count":0}
+{"ts":"15:30:43.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0015","msg":"liveness probe ok","db_pool":{"active":13,"idle":7,"max":20,"waiting":0}}
+{"ts":"15:30:44.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"9f3e2a8c","msg":"POST /api/v1/chats/21/read","chat_id":21,"user_id":4471,"last_msg":8815}
+{"ts":"15:30:44.062","level":"DEBUG","logger":"c.acme.api.repo.ReadStateRepo","trace":"9f3e2a8c","msg":"UPSERT read_state executed in 34ms"}
+{"ts":"15:30:44.065","level":"INFO","logger":"c.acme.api.ChatController","trace":"9f3e2a8c","msg":"responded","status":204,"latency_ms":40}
+{"ts":"15:30:45.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0016","msg":"liveness probe ok","db_pool":{"active":15,"idle":5,"max":20,"waiting":0}}
+{"ts":"15:30:46.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0095","msg":"hikari pool snapshot","db_pool":{"active":17,"idle":3,"max":20,"waiting":2}}
+{"ts":"15:30:47.520","level":"INFO","logger":"c.acme.api.SearchController","trace":"4e8c5b2d","msg":"GET /api/v1/search?q=quarterly+review","user_id":2199,"q_len":16}
+{"ts":"15:30:47.524","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"4e8c5b2d","msg":"permission check ok","scope":"search:read","latency_ms":2}
+{"ts":"15:30:47.527","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"4e8c5b2d","msg":"calling search-facade GET /search?q=...","timeout_ms":3000}
+{"ts":"15:30:47.635","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"4e8c5b2d","msg":"search-facade response","status":200,"hit_count":7,"latency_ms":106}
+{"ts":"15:30:47.639","level":"INFO","logger":"c.acme.api.SearchController","trace":"4e8c5b2d","msg":"responded","status":200,"latency_ms":119}
+{"ts":"15:30:48.040","level":"WARN","logger":"c.acme.api.svc.HikariMonitor","trace":"sys-pool-0013","msg":"pool utilization above 75%","db_pool":{"active":17,"idle":3,"max":20,"waiting":3}}
+{"ts":"15:30:49.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0017","msg":"liveness probe ok","db_pool":{"active":18,"idle":2,"max":20,"waiting":4}}
+{"ts":"15:30:50.012","level":"WARN","logger":"c.acme.api.svc.HikariMonitor","trace":"sys-pool-0014","msg":"pool utilization above 90% - threads waiting for connection","db_pool":{"active":19,"idle":1,"max":20,"waiting":7}}
+{"ts":"15:30:51.025","level":"INFO","logger":"c.acme.api.MessageController","trace":"6d9a3f1e","msg":"POST /api/v1/messages","chat_id":18,"user_id":6650,"payload_size":76}
+{"ts":"15:30:51.030","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"6d9a3f1e","msg":"membership check ok","chat_id":18,"user_id":6650,"latency_ms":3}
+{"ts":"15:30:51.033","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"6d9a3f1e","msg":"SELECT readonly FROM chats WHERE id=? executed in 2ms","readonly":false}
+{"ts":"15:30:51.115","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"6d9a3f1e","msg":"INSERT INTO messages(...) RETURNING id executed in 79ms","msg_id":8816}
+{"ts":"15:30:51.117","level":"INFO","logger":"c.acme.api.MessageController","trace":"6d9a3f1e","msg":"responded","status":201,"latency_ms":92}
+{"ts":"15:30:53.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0018","msg":"liveness probe ok","db_pool":{"active":17,"idle":3,"max":20,"waiting":2}}
+{"ts":"15:30:54.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0096","msg":"hikari pool snapshot","db_pool":{"active":18,"idle":2,"max":20,"waiting":3}}
+{"ts":"15:30:55.305","level":"INFO","logger":"c.acme.api.AuthController","trace":"b7e4d092","msg":"POST /api/v1/login","email_hash":"3f08..b0b1"}
+{"ts":"15:30:55.405","level":"DEBUG","logger":"c.acme.api.repo.UserRepo","trace":"b7e4d092","msg":"SELECT id, status, password_hash FROM users WHERE email=? executed in 96ms","rows":1,"status":"DEACTIVATED"}
+{"ts":"15:30:55.408","level":"WARN","logger":"c.acme.api.AuthController","trace":"b7e4d092","msg":"login rejected: account is DEACTIVATED","user_id":1190,"status":403,"latency_ms":103}
+{"ts":"15:30:56.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0019","msg":"liveness probe ok","db_pool":{"active":17,"idle":3,"max":20,"waiting":1}}
+{"ts":"15:30:57.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"a3f9c2b2","msg":"GET /api/v1/chats/7/messages?limit=20","chat_id":7,"user_id":8821}
+{"ts":"15:30:57.030","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"a3f9c2b2","msg":"membership check ok","chat_id":7,"user_id":8821,"latency_ms":3}
+{"ts":"15:30:57.090","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"a3f9c2b2","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 20 executed in 56ms","rows":20}
+{"ts":"15:30:57.094","level":"INFO","logger":"c.acme.api.ChatController","trace":"a3f9c2b2","msg":"responded","status":200,"latency_ms":69}
+{"ts":"15:30:58.020","level":"INFO","logger":"c.acme.api.MessageController","trace":"8b2e7c4a","msg":"POST /api/v1/messages","chat_id":18,"user_id":6650,"payload_size":89}
+{"ts":"15:30:58.025","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"8b2e7c4a","msg":"membership check ok","chat_id":18,"user_id":6650,"latency_ms":3}
+{"ts":"15:30:58.028","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"8b2e7c4a","msg":"SELECT readonly FROM chats WHERE id=? executed in 2ms","readonly":false}
+{"ts":"15:30:58.105","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"8b2e7c4a","msg":"INSERT INTO messages(...) RETURNING id executed in 74ms","msg_id":8817}
+{"ts":"15:30:58.108","level":"INFO","logger":"c.acme.api.MessageController","trace":"8b2e7c4a","msg":"responded","status":201,"latency_ms":88}
+{"ts":"15:31:00.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0020","msg":"liveness probe ok","db_pool":{"active":15,"idle":5,"max":20,"waiting":0}}
+{"ts":"15:31:01.305","level":"INFO","logger":"c.acme.api.ChatController","trace":"9f3e2a8c","msg":"GET /api/v1/chats?user_id=4471","user_id":4471}
+{"ts":"15:31:01.345","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"9f3e2a8c","msg":"SELECT id, title, last_msg_id FROM chats WHERE user_id=? executed in 36ms","rows":9}
+{"ts":"15:31:01.348","level":"INFO","logger":"c.acme.api.ChatController","trace":"9f3e2a8c","msg":"responded","status":200,"latency_ms":43}
+{"ts":"15:31:02.022","level":"INFO","logger":"c.acme.api.ChatController","trace":"4e8c5b2d","msg":"POST /api/v1/chats/33/read","chat_id":33,"user_id":2199,"last_msg":8801}
+{"ts":"15:31:02.057","level":"DEBUG","logger":"c.acme.api.repo.ReadStateRepo","trace":"4e8c5b2d","msg":"UPSERT read_state executed in 33ms"}
+{"ts":"15:31:02.059","level":"INFO","logger":"c.acme.api.ChatController","trace":"4e8c5b2d","msg":"responded","status":204,"latency_ms":37}
+{"ts":"15:31:03.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0021","msg":"liveness probe ok","db_pool":{"active":11,"idle":9,"max":20,"waiting":0}}
+{"ts":"15:31:04.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0097","msg":"hikari pool snapshot","db_pool":{"active":12,"idle":8,"max":20,"waiting":0}}
+{"ts":"15:31:05.001","level":"INFO","logger":"c.acme.api.svc.PgListener","trace":"sys-bg-api-0005","msg":"received NOTIFY chat_invalidate channel","chat_id":42,"action":"settings_updated"}
+{"ts":"15:31:06.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0022","msg":"liveness probe ok","db_pool":{"active":13,"idle":7,"max":20,"waiting":0}}
+{"ts":"15:31:08.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"d4c7b9e1","msg":"GET /api/v1/chats/8/messages?limit=20","chat_id":8,"user_id":8821}
+{"ts":"15:31:08.030","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"d4c7b9e1","msg":"membership check ok","chat_id":8,"user_id":8821,"latency_ms":3}
+{"ts":"15:31:08.082","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"d4c7b9e1","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 20 executed in 48ms","rows":20}
+{"ts":"15:31:08.085","level":"INFO","logger":"c.acme.api.ChatController","trace":"d4c7b9e1","msg":"responded","status":200,"latency_ms":60}
+{"ts":"15:31:09.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0023","msg":"liveness probe ok","db_pool":{"active":12,"idle":8,"max":20,"waiting":0}}
+{"ts":"15:31:10.055","level":"INFO","logger":"c.acme.api.AuthController","trace":"b7e4d093","msg":"POST /api/v1/register","email_hash":"3f08..b0b1","display_name":"Bob N."}
+{"ts":"15:31:10.060","level":"DEBUG","logger":"c.acme.api.svc.ValidationSvc","trace":"b7e4d093","msg":"input validated","email_format":"ok","password_strength":"ok"}
+{"ts":"15:31:10.150","level":"DEBUG","logger":"c.acme.api.repo.UserRepo","trace":"b7e4d093","msg":"SELECT id, status FROM users WHERE email=? executed in 88ms","rows":1,"status":"DEACTIVATED"}
+{"ts":"15:31:10.153","level":"WARN","logger":"c.acme.api.AuthController","trace":"b7e4d093","msg":"register rejected: email already exists","status":409,"latency_ms":98}
+{"ts":"15:31:11.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0024","msg":"liveness probe ok","db_pool":{"active":11,"idle":9,"max":20,"waiting":0}}
+{"ts":"15:31:12.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"8b2e7c4a","msg":"POST /api/v1/chats/18/read","chat_id":18,"user_id":6650,"last_msg":8817}
+{"ts":"15:31:12.062","level":"DEBUG","logger":"c.acme.api.repo.ReadStateRepo","trace":"8b2e7c4a","msg":"UPSERT read_state executed in 34ms"}
+{"ts":"15:31:12.064","level":"INFO","logger":"c.acme.api.ChatController","trace":"8b2e7c4a","msg":"responded","status":204,"latency_ms":39}
+{"ts":"15:31:14.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0025","msg":"liveness probe ok","db_pool":{"active":13,"idle":7,"max":20,"waiting":0}}
+{"ts":"15:31:16.025","level":"INFO","logger":"c.acme.api.MessageController","trace":"f0d1a4c9","msg":"POST /api/v1/messages","chat_id":12,"user_id":8821,"payload_size":142}
+{"ts":"15:31:16.030","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"f0d1a4c9","msg":"membership check ok","chat_id":12,"user_id":8821,"latency_ms":3}
+{"ts":"15:31:16.033","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"f0d1a4c9","msg":"SELECT readonly FROM chats WHERE id=? executed in 2ms","readonly":false}
+{"ts":"15:31:16.115","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"f0d1a4c9","msg":"INSERT INTO messages(...) RETURNING id executed in 79ms","msg_id":8818}
+{"ts":"15:31:16.117","level":"INFO","logger":"c.acme.api.MessageController","trace":"f0d1a4c9","msg":"responded","status":201,"latency_ms":92}
+{"ts":"15:31:17.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0026","msg":"liveness probe ok","db_pool":{"active":14,"idle":6,"max":20,"waiting":0}}
+{"ts":"15:31:18.055","level":"INFO","logger":"c.acme.api.SearchController","trace":"a3f9c2b0","msg":"GET /api/v1/search?q=annual+budget","user_id":8821,"q_len":13}
+{"ts":"15:31:18.059","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"a3f9c2b0","msg":"permission check ok","scope":"search:read","latency_ms":2}
+{"ts":"15:31:18.062","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"a3f9c2b0","msg":"calling search-facade GET /search?q=...","timeout_ms":3000}
+{"ts":"15:31:18.182","level":"DEBUG","logger":"c.acme.api.svc.SearchClient","trace":"a3f9c2b0","msg":"search-facade response","status":200,"hit_count":3,"latency_ms":118}
+{"ts":"15:31:18.189","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"a3f9c2b0","msg":"SELECT id, body, ts FROM messages WHERE id IN (?,?,?) executed in 5ms","rows":3}
+{"ts":"15:31:18.193","level":"INFO","logger":"c.acme.api.SearchController","trace":"a3f9c2b0","msg":"responded","status":200,"latency_ms":138}
+{"ts":"15:31:19.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0027","msg":"liveness probe ok","db_pool":{"active":12,"idle":8,"max":20,"waiting":0}}
+{"ts":"15:31:21.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0028","msg":"liveness probe ok","db_pool":{"active":11,"idle":9,"max":20,"waiting":0}}
+{"ts":"15:31:22.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"4e8c5b2d","msg":"GET /api/v1/chats/33/messages?limit=50","chat_id":33,"user_id":2199}
+{"ts":"15:31:22.030","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"4e8c5b2d","msg":"membership check ok","chat_id":33,"user_id":2199,"latency_ms":3}
+{"ts":"15:31:22.090","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"4e8c5b2d","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 50 executed in 56ms","rows":50}
+{"ts":"15:31:22.094","level":"INFO","logger":"c.acme.api.ChatController","trace":"4e8c5b2d","msg":"responded","status":200,"latency_ms":69}
+{"ts":"15:31:24.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0029","msg":"liveness probe ok","db_pool":{"active":13,"idle":7,"max":20,"waiting":0}}
+{"ts":"15:31:25.025","level":"INFO","logger":"c.acme.api.AuthController","trace":"b7e4d094","msg":"POST /api/v1/login","email_hash":"77a2..ff09"}
+{"ts":"15:31:25.135","level":"DEBUG","logger":"c.acme.api.repo.UserRepo","trace":"b7e4d094","msg":"SELECT id, status, password_hash FROM users WHERE email=? executed in 105ms","rows":0}
+{"ts":"15:31:25.138","level":"WARN","logger":"c.acme.api.AuthController","trace":"b7e4d094","msg":"login rejected: user not found","status":401,"latency_ms":113}
+{"ts":"15:31:27.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0030","msg":"liveness probe ok","db_pool":{"active":12,"idle":8,"max":20,"waiting":0}}
+{"ts":"15:31:28.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"c8a1e5f8","msg":"POST /api/v1/chats/42/read","chat_id":42,"user_id":8821,"last_msg":8814}
+{"ts":"15:31:28.060","level":"DEBUG","logger":"c.acme.api.repo.ReadStateRepo","trace":"c8a1e5f8","msg":"UPSERT read_state executed in 33ms"}
+{"ts":"15:31:28.062","level":"INFO","logger":"c.acme.api.ChatController","trace":"c8a1e5f8","msg":"responded","status":204,"latency_ms":37}
+{"ts":"15:31:29.225","level":"INFO","logger":"c.acme.api.ChatController","trace":"8b2e7c4a","msg":"GET /api/v1/chats?user_id=6650","user_id":6650}
+{"ts":"15:31:29.265","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"8b2e7c4a","msg":"SELECT id, title, last_msg_id FROM chats WHERE user_id=? executed in 36ms","rows":7}
+{"ts":"15:31:29.268","level":"INFO","logger":"c.acme.api.ChatController","trace":"8b2e7c4a","msg":"responded","status":200,"latency_ms":43}
+{"ts":"15:31:30.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0031","msg":"liveness probe ok","db_pool":{"active":11,"idle":9,"max":20,"waiting":0}}
+{"ts":"15:31:31.025","level":"INFO","logger":"c.acme.api.MessageController","trace":"6d9a3f1e","msg":"POST /api/v1/messages","chat_id":18,"user_id":6650,"payload_size":102}
+{"ts":"15:31:31.030","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"6d9a3f1e","msg":"membership check ok","chat_id":18,"user_id":6650,"latency_ms":3}
+{"ts":"15:31:31.033","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"6d9a3f1e","msg":"SELECT readonly FROM chats WHERE id=? executed in 2ms","readonly":false}
+{"ts":"15:31:31.115","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"6d9a3f1e","msg":"INSERT INTO messages(...) RETURNING id executed in 79ms","msg_id":8819}
+{"ts":"15:31:31.117","level":"INFO","logger":"c.acme.api.MessageController","trace":"6d9a3f1e","msg":"responded","status":201,"latency_ms":92}
+{"ts":"15:31:33.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0032","msg":"liveness probe ok","db_pool":{"active":15,"idle":5,"max":20,"waiting":0}}
+{"ts":"15:31:34.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0098","msg":"hikari pool snapshot","db_pool":{"active":17,"idle":3,"max":20,"waiting":2}}
+{"ts":"15:31:35.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"f0d1a4c9","msg":"GET /api/v1/chats/12/messages?limit=20","chat_id":12,"user_id":8821}
+{"ts":"15:31:35.030","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"f0d1a4c9","msg":"membership check ok","chat_id":12,"user_id":8821,"latency_ms":3}
+{"ts":"15:31:35.082","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"f0d1a4c9","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 20 executed in 48ms","rows":20}
+{"ts":"15:31:35.085","level":"INFO","logger":"c.acme.api.ChatController","trace":"f0d1a4c9","msg":"responded","status":200,"latency_ms":60}
+{"ts":"15:31:37.001","level":"WARN","logger":"c.acme.api.svc.HikariMonitor","trace":"sys-pool-0015","msg":"pool utilization above 75% - sustained pressure","db_pool":{"active":18,"idle":2,"max":20,"waiting":4}}
+{"ts":"15:31:38.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"a3f9c2b2","msg":"POST /api/v1/chats/7/read","chat_id":7,"user_id":8821,"last_msg":8809}
+{"ts":"15:31:38.062","level":"DEBUG","logger":"c.acme.api.repo.ReadStateRepo","trace":"a3f9c2b2","msg":"UPSERT read_state executed in 35ms"}
+{"ts":"15:31:38.064","level":"INFO","logger":"c.acme.api.ChatController","trace":"a3f9c2b2","msg":"responded","status":204,"latency_ms":39}
+{"ts":"15:31:39.001","level":"WARN","logger":"c.acme.api.svc.HikariMonitor","trace":"sys-pool-0016","msg":"pool utilization above 90% - threads waiting for connection","db_pool":{"active":19,"idle":1,"max":20,"waiting":9}}
+{"ts":"15:31:40.025","level":"INFO","logger":"c.acme.api.MessageController","trace":"c8a1e5f7","msg":"POST /api/v1/messages","chat_id":42,"user_id":8821,"payload_size":312}
+{"ts":"15:31:40.029","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"c8a1e5f7","msg":"membership check ok","chat_id":42,"user_id":8821,"latency_ms":2}
+{"ts":"15:31:40.031","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"c8a1e5f7","msg":"SELECT readonly FROM chats WHERE id=? executed in 1ms","readonly":false}
+{"ts":"15:31:40.033","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"c8a1e5f7","msg":"acquiring connection from HikariPool-1 for INSERT into messages","db_pool":{"active":20,"idle":0,"max":20,"waiting":11}}
+{"ts":"15:31:41.001","level":"WARN","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0033","msg":"slow liveness probe","latency_ms":621,"db_pool":{"active":20,"idle":0,"max":20,"waiting":12}}
+{"ts":"15:31:42.001","level":"WARN","logger":"c.acme.api.svc.HikariMonitor","trace":"sys-pool-0017","msg":"pool fully saturated - all connections in use","db_pool":{"active":20,"idle":0,"max":20,"waiting":14}}
+{"ts":"15:31:43.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0034","msg":"liveness probe ok","latency_ms":188,"db_pool":{"active":20,"idle":0,"max":20,"waiting":13}}
+{"ts":"15:31:44.812","level":"DEBUG","logger":"c.acme.api.metrics.PoolReporter","trace":"sys-mtr-0099","msg":"hikari pool snapshot","db_pool":{"active":20,"idle":0,"max":20,"waiting":15}}
+{"ts":"15:31:46.001","level":"WARN","logger":"c.acme.api.svc.HikariMonitor","trace":"sys-pool-0018","msg":"pool fully saturated - all connections in use","db_pool":{"active":20,"idle":0,"max":20,"waiting":16}}
+{"ts":"15:31:48.001","level":"WARN","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0035","msg":"slow liveness probe","latency_ms":701,"db_pool":{"active":20,"idle":0,"max":20,"waiting":17}}
+{"ts":"15:31:50.018","level":"ERROR","logger":"c.acme.api.repo.MessageRepo","trace":"c8a1e5f7","msg":"SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 10000ms.","stack":"com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696) ... at c.acme.api.repo.MessageRepo.insert(MessageRepo.java:142)"}
+{"ts":"15:31:50.020","level":"ERROR","logger":"c.acme.api.MessageController","trace":"c8a1e5f7","msg":"responded","status":504,"latency_ms":9995,"error":"Gateway Timeout"}
+{"ts":"15:31:51.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0036","msg":"liveness probe ok","db_pool":{"active":18,"idle":2,"max":20,"waiting":11}}
+{"ts":"15:31:51.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"4e8c5b2d","msg":"GET /api/v1/chats?user_id=2199","user_id":2199}
+{"ts":"15:31:51.065","level":"DEBUG","logger":"c.acme.api.repo.ChatRepo","trace":"4e8c5b2d","msg":"SELECT id, title, last_msg_id FROM chats WHERE user_id=? executed in 36ms","rows":4}
+{"ts":"15:31:51.068","level":"INFO","logger":"c.acme.api.ChatController","trace":"4e8c5b2d","msg":"responded","status":200,"latency_ms":43}
+{"ts":"15:31:53.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0037","msg":"liveness probe ok","db_pool":{"active":15,"idle":5,"max":20,"waiting":4}}
+{"ts":"15:31:54.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"f0d1a4c9","msg":"POST /api/v1/chats/12/read","chat_id":12,"user_id":8821,"last_msg":8818}
+{"ts":"15:31:54.062","level":"DEBUG","logger":"c.acme.api.repo.ReadStateRepo","trace":"f0d1a4c9","msg":"UPSERT read_state executed in 35ms"}
+{"ts":"15:31:54.065","level":"INFO","logger":"c.acme.api.ChatController","trace":"f0d1a4c9","msg":"responded","status":204,"latency_ms":40}
+{"ts":"15:31:55.001","level":"INFO","logger":"c.acme.api.svc.PgListener","trace":"sys-bg-api-0006","msg":"received NOTIFY chat_invalidate channel","chat_id":21,"action":"member_added"}
+{"ts":"15:31:56.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0038","msg":"liveness probe ok","db_pool":{"active":12,"idle":8,"max":20,"waiting":0}}
+{"ts":"15:31:57.025","level":"INFO","logger":"c.acme.api.ChatController","trace":"c8a1e5f6","msg":"GET /api/v1/chats/99/messages?limit=20","chat_id":99,"user_id":8821}
+{"ts":"15:31:57.030","level":"DEBUG","logger":"c.acme.api.svc.AuthSvc","trace":"c8a1e5f6","msg":"membership check ok","chat_id":99,"user_id":8821,"latency_ms":3}
+{"ts":"15:31:57.082","level":"DEBUG","logger":"c.acme.api.repo.MessageRepo","trace":"c8a1e5f6","msg":"SELECT * FROM messages WHERE chat_id=? ORDER BY ts DESC LIMIT 20 executed in 48ms","rows":20}
+{"ts":"15:31:57.085","level":"INFO","logger":"c.acme.api.ChatController","trace":"c8a1e5f6","msg":"responded","status":200,"latency_ms":60}
+{"ts":"15:31:59.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0039","msg":"liveness probe ok","db_pool":{"active":11,"idle":9,"max":20,"waiting":0}}
+{"ts":"15:32:00.001","level":"INFO","logger":"o.s.b.a.h.HealthEndpoint","trace":"sys-hc-api-0040","msg":"liveness probe ok","db_pool":{"active":10,"idle":10,"max":20,"waiting":0}}

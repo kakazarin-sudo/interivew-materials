@@ -1,0 +1,234 @@
+[15:30:00.012] INFO  [trace=sys-hc-0001] healthcheck OK uptime=412318s active_connections=1847
+[15:30:00.214] INFO  [trace=sys-hb-7741] WS heartbeat broadcast cycle started targets=1847
+[15:30:00.498] INFO  [trace=sys-hb-7741] WS heartbeat broadcast cycle finished elapsed=284ms ok=1845 dropped=2
+[15:30:01.103] INFO  [trace=f0d1a4c9] WS connection opened client=10.42.118.55 user_id=8821 region=eu-west-1
+[15:30:01.488] INFO  [trace=f0d1a4c9] WS frame received: action=fetch_chats user_id=8821
+[15:30:01.501] INFO  [trace=f0d1a4c9] Forwarded REST GET /api/v1/chats?user_id=8821, status=200, latency=11ms
+[15:30:01.503] INFO  [trace=f0d1a4c9] WS frame sent: {"event":"chat_list","count":12}
+[15:30:02.041] INFO  [trace=c8a1e5f6] WS frame received: action=send_message chat_id=99 user_id=8821
+[15:30:02.158] INFO  [trace=c8a1e5f6] Forwarded REST POST /api/v1/messages, status=201, latency=114ms
+[15:30:02.161] INFO  [trace=c8a1e5f6] WS frame sent: {"event":"message_ack","msg_id":8812,"chat_id":99}
+[15:30:03.770] INFO  [trace=9f3e2a8c] WS connection opened client=10.42.118.91 user_id=4471 region=eu-west-1
+[15:30:03.802] INFO  [trace=9f3e2a8c] WS frame received: action=mark_read chat_id=21 last_msg=8810
+[15:30:03.851] INFO  [trace=9f3e2a8c] Forwarded REST POST /api/v1/chats/21/read, status=204, latency=46ms
+[15:30:04.220] INFO  [trace=sys-hc-0002] healthcheck OK uptime=412322s active_connections=1849
+[15:30:04.910] INFO  [trace=7a1b6d4f] WS frame received: action=typing chat_id=42 user_id=8821
+[15:30:04.913] DEBUG [trace=7a1b6d4f] Typing indicator broadcast skipped (rate-limited per chat=42)
+[15:30:05.488] INFO  [trace=4e8c5b2d] WS connection opened client=10.42.119.10 user_id=2199 region=us-east-1
+[15:30:06.012] INFO  [trace=4e8c5b2d] WS frame received: action=search query="quarterly review" chat_id=null
+[15:30:06.135] INFO  [trace=4e8c5b2d] Forwarded REST GET /api/v1/search?q=quarterly+review, status=200, latency=119ms
+[15:30:06.139] INFO  [trace=4e8c5b2d] WS frame sent: {"event":"search_result","count":7}
+[15:30:07.044] INFO  [trace=b7e4d090] WS connection opened client=10.42.120.18 user_id=null region=eu-west-1
+[15:30:07.301] INFO  [trace=b7e4d090] WS frame received: action=login email=alice@corp.com
+[15:30:07.402] INFO  [trace=b7e4d090] Forwarded REST POST /api/v1/login, status=200, latency=98ms
+[15:30:07.404] INFO  [trace=b7e4d090] WS frame sent: {"event":"login_ok","session":"sess_5519...","user_id":1188}
+[15:30:08.180] INFO  [trace=d4c7b9e1] WS frame received: action=presence_ping user_id=8821
+[15:30:08.181] DEBUG [trace=d4c7b9e1] Presence updated in cache (no upstream call)
+[15:30:08.602] INFO  [trace=sys-hb-7742] WS heartbeat broadcast cycle started targets=1851
+[15:30:08.890] INFO  [trace=sys-hb-7742] WS heartbeat broadcast cycle finished elapsed=288ms ok=1849 dropped=2
+[15:30:09.115] WARN  [trace=sys-hc-0003] healthcheck slow response=412ms (threshold=300ms) component=upstream-api
+[15:30:09.778] INFO  [trace=6d9a3f1e] WS connection opened client=10.42.121.77 user_id=6650 region=eu-west-1
+[15:30:09.901] INFO  [trace=6d9a3f1e] WS frame received: action=fetch_history chat_id=18 limit=50
+[15:30:09.988] INFO  [trace=6d9a3f1e] Forwarded REST GET /api/v1/chats/18/messages?limit=50, status=200, latency=84ms
+[15:30:11.023] INFO  [trace=8b2e7c4a] WS frame received: action=send_message chat_id=18 user_id=6650
+[15:30:11.121] INFO  [trace=8b2e7c4a] Forwarded REST POST /api/v1/messages, status=201, latency=95ms
+[15:30:11.124] INFO  [trace=8b2e7c4a] WS frame sent: {"event":"message_ack","msg_id":8813,"chat_id":18}
+[15:30:12.045] INFO  [trace=a3f9c2b0] WS frame received: action=search query="annual budget" chat_id=null
+[15:30:12.198] INFO  [trace=a3f9c2b0] Forwarded REST GET /api/v1/search?q=annual+budget, status=200, latency=149ms
+[15:30:12.201] INFO  [trace=a3f9c2b0] WS frame sent: {"event":"search_result","count":3}
+[15:30:13.330] INFO  [trace=sys-hc-0004] healthcheck OK uptime=412331s active_connections=1853
+[15:30:14.012] INFO  [trace=e2b8d3a5] WS frame received: action=search query="press release" chat_id=null
+[15:30:14.041] WARN  [trace=e2b8d3a5] Forwarded REST GET /api/v1/search?q=press+release, status=429, latency=27ms
+[15:30:14.044] INFO  [trace=e2b8d3a5] WS frame sent: {"event":"error","code":429,"msg":"Too many requests, slow down"}
+[15:30:15.560] INFO  [trace=c8a1e5f8] WS frame received: action=send_message chat_id=42 user_id=8821
+[15:30:15.661] INFO  [trace=c8a1e5f8] Forwarded REST POST /api/v1/messages, status=201, latency=98ms
+[15:30:15.664] INFO  [trace=c8a1e5f8] WS frame sent: {"event":"message_ack","msg_id":8814,"chat_id":42}
+[15:30:16.220] INFO  [trace=sys-hb-7743] WS heartbeat broadcast cycle started targets=1855
+[15:30:16.518] INFO  [trace=sys-hb-7743] WS heartbeat broadcast cycle finished elapsed=296ms ok=1853 dropped=2
+[15:30:17.044] INFO  [trace=sys-hc-0005] healthcheck OK uptime=412335s active_connections=1855
+[15:30:17.812] INFO  [trace=d4c7b9e1] WS frame received: action=fetch_chats user_id=8821
+[15:30:17.866] INFO  [trace=d4c7b9e1] Forwarded REST GET /api/v1/chats?user_id=8821, status=304, latency=51ms (cached)
+[15:30:18.220] INFO  [trace=b7e4d091] WS connection opened client=10.42.130.44 user_id=null region=eu-west-1
+[15:30:18.501] INFO  [trace=b7e4d091] WS frame received: action=register email=bob@corp.com display_name="Bob N."
+[15:30:18.612] WARN  [trace=b7e4d091] Forwarded REST POST /api/v1/register, status=409, latency=108ms
+[15:30:18.614] INFO  [trace=b7e4d091] WS frame sent: {"event":"register_failed","code":409,"msg":"Email already registered"}
+[15:30:19.330] INFO  [trace=sys-bg-0011] Token rotation job started (refresh of WS auth keys)
+[15:30:19.401] INFO  [trace=sys-bg-0011] Token rotation job finished new_kid=k_2026_0508_1530
+[15:30:20.018] INFO  [trace=f0d1a4c9] WS frame received: action=fetch_history chat_id=12 limit=20
+[15:30:20.092] INFO  [trace=f0d1a4c9] Forwarded REST GET /api/v1/chats/12/messages?limit=20, status=200, latency=70ms
+[15:30:21.245] INFO  [trace=sys-hc-0006] healthcheck OK uptime=412339s active_connections=1856
+[15:30:21.778] INFO  [trace=4e8c5b2d] WS connection closed client=10.42.119.10 user_id=2199 reason=client_close
+[15:30:22.404] INFO  [trace=8b2e7c4a] WS frame received: action=typing chat_id=18 user_id=6650
+[15:30:22.406] DEBUG [trace=8b2e7c4a] Typing indicator broadcast ok recipients=4
+[15:30:23.110] INFO  [trace=sys-hb-7744] WS heartbeat broadcast cycle started targets=1854
+[15:30:23.404] INFO  [trace=sys-hb-7744] WS heartbeat broadcast cycle finished elapsed=292ms ok=1852 dropped=2
+[15:30:24.022] WARN  [trace=sys-mtr-2201] metrics flush slow latency=812ms exporter=otlp endpoint=otel-collector:4317
+[15:30:25.012] INFO  [trace=6d9a3f1e] WS frame received: action=mark_read chat_id=18 last_msg=8813
+[15:30:25.062] INFO  [trace=6d9a3f1e] Forwarded REST POST /api/v1/chats/18/read, status=204, latency=47ms
+[15:30:26.118] INFO  [trace=sys-hc-0007] healthcheck OK uptime=412344s active_connections=1855
+[15:30:27.299] INFO  [trace=a3f9c2b2] WS frame received: action=search query="kickoff notes" chat_id=null
+[15:30:27.450] INFO  [trace=a3f9c2b2] Forwarded REST GET /api/v1/search?q=kickoff+notes, status=200, latency=147ms
+[15:30:27.453] INFO  [trace=a3f9c2b2] WS frame sent: {"event":"search_result","count":1}
+[15:30:28.880] INFO  [trace=sys-hb-7745] WS heartbeat broadcast cycle started targets=1855
+[15:30:29.171] INFO  [trace=sys-hb-7745] WS heartbeat broadcast cycle finished elapsed=291ms ok=1853 dropped=2
+[15:30:30.044] INFO  [trace=sys-hc-0008] healthcheck OK uptime=412348s active_connections=1853
+[15:30:31.220] INFO  [trace=9f3e2a8c] WS frame received: action=send_message chat_id=21 user_id=4471
+[15:30:31.318] INFO  [trace=9f3e2a8c] Forwarded REST POST /api/v1/messages, status=201, latency=95ms
+[15:30:31.321] INFO  [trace=9f3e2a8c] WS frame sent: {"event":"message_ack","msg_id":8815,"chat_id":21}
+[15:30:32.018] INFO  [trace=d4c7b9e1] WS frame received: action=presence_ping user_id=8821
+[15:30:32.019] DEBUG [trace=d4c7b9e1] Presence updated in cache (no upstream call)
+[15:30:33.456] INFO  [trace=sys-bg-0012] Stale connection sweeper started
+[15:30:33.601] INFO  [trace=sys-bg-0012] Stale connection sweeper finished closed=4 inactive_threshold=120s
+[15:30:34.122] INFO  [trace=sys-hc-0009] healthcheck OK uptime=412352s active_connections=1851
+[15:30:35.044] INFO  [trace=8b2e7c4a] WS connection closed client=10.42.121.77 user_id=6650 reason=client_close
+[15:30:36.012] INFO  [trace=6d9a3f1e] WS frame received: action=fetch_history chat_id=18 limit=50
+[15:30:36.099] INFO  [trace=6d9a3f1e] Forwarded REST GET /api/v1/chats/18/messages?limit=50, status=200, latency=84ms
+[15:30:37.220] INFO  [trace=sys-hb-7746] WS heartbeat broadcast cycle started targets=1850
+[15:30:37.512] INFO  [trace=sys-hb-7746] WS heartbeat broadcast cycle finished elapsed=292ms ok=1848 dropped=2
+[15:30:38.330] INFO  [trace=sys-hc-0010] healthcheck OK uptime=412356s active_connections=1850
+[15:30:39.012] INFO  [trace=f0d1a4c9] WS frame received: action=typing chat_id=12 user_id=8821
+[15:30:39.014] DEBUG [trace=f0d1a4c9] Typing indicator broadcast ok recipients=2
+[15:30:40.045] INFO  [trace=c8a1e5f6] WS frame received: action=fetch_history chat_id=99 limit=20
+[15:30:40.123] INFO  [trace=c8a1e5f6] Forwarded REST GET /api/v1/chats/99/messages?limit=20, status=200, latency=75ms
+[15:30:41.298] INFO  [trace=sys-mtr-2202] metrics flush ok latency=210ms exporter=otlp
+[15:30:42.001] INFO  [trace=a3f9c2b1] WS frame received: action=search query="annual report" chat_id=null user_id=8821
+[15:30:42.097] WARN  [trace=a3f9c2b1] Forwarded REST GET /api/v1/search?q=annual+report, status=404, latency=94ms
+[15:30:42.100] INFO  [trace=a3f9c2b1] WS frame sent: {"event":"search_result","code":404,"data":[]}
+[15:30:42.880] INFO  [trace=sys-hc-0011] healthcheck OK uptime=412360s active_connections=1849
+[15:30:43.512] INFO  [trace=8b2e7c4a] WS connection opened client=10.42.121.77 user_id=6650 region=eu-west-1 reason=reconnect
+[15:30:44.018] INFO  [trace=9f3e2a8c] WS frame received: action=mark_read chat_id=21 last_msg=8815
+[15:30:44.069] INFO  [trace=9f3e2a8c] Forwarded REST POST /api/v1/chats/21/read, status=204, latency=48ms
+[15:30:45.108] INFO  [trace=sys-hb-7747] WS heartbeat broadcast cycle started targets=1851
+[15:30:45.402] INFO  [trace=sys-hb-7747] WS heartbeat broadcast cycle finished elapsed=294ms ok=1849 dropped=2
+[15:30:46.220] INFO  [trace=sys-hc-0012] healthcheck OK uptime=412364s active_connections=1851
+[15:30:47.012] INFO  [trace=4e8c5b2d] WS connection opened client=10.42.119.10 user_id=2199 region=us-east-1 reason=reconnect
+[15:30:47.512] INFO  [trace=4e8c5b2d] WS frame received: action=search query="quarterly review" chat_id=null
+[15:30:47.642] INFO  [trace=4e8c5b2d] Forwarded REST GET /api/v1/search?q=quarterly+review, status=200, latency=126ms
+[15:30:48.330] INFO  [trace=sys-bg-0013] Cache warmer triggered for chat metadata partition=eu-west-1
+[15:30:49.012] INFO  [trace=sys-bg-0013] Cache warmer finished entries_loaded=2418 elapsed=682ms
+[15:30:50.220] INFO  [trace=sys-hc-0013] healthcheck OK uptime=412368s active_connections=1852
+[15:30:51.018] INFO  [trace=6d9a3f1e] WS frame received: action=send_message chat_id=18 user_id=6650
+[15:30:51.119] INFO  [trace=6d9a3f1e] Forwarded REST POST /api/v1/messages, status=201, latency=98ms
+[15:30:51.122] INFO  [trace=6d9a3f1e] WS frame sent: {"event":"message_ack","msg_id":8816,"chat_id":18}
+[15:30:52.018] INFO  [trace=sys-hb-7748] WS heartbeat broadcast cycle started targets=1853
+[15:30:52.310] INFO  [trace=sys-hb-7748] WS heartbeat broadcast cycle finished elapsed=292ms ok=1851 dropped=2
+[15:30:53.044] INFO  [trace=f0d1a4c9] WS frame received: action=presence_ping user_id=8821
+[15:30:53.045] DEBUG [trace=f0d1a4c9] Presence updated in cache (no upstream call)
+[15:30:54.220] INFO  [trace=sys-hc-0014] healthcheck OK uptime=412372s active_connections=1853
+[15:30:55.018] INFO  [trace=b7e4d092] WS connection opened client=10.42.130.44 user_id=null region=eu-west-1 reason=reconnect
+[15:30:55.301] INFO  [trace=b7e4d092] WS frame received: action=login email=bob@corp.com
+[15:30:55.412] WARN  [trace=b7e4d092] Forwarded REST POST /api/v1/login, status=403, latency=108ms
+[15:30:55.415] INFO  [trace=b7e4d092] WS frame sent: {"event":"login_failed","code":403,"msg":"Forbidden"}
+[15:30:56.118] INFO  [trace=sys-hc-0015] healthcheck OK uptime=412374s active_connections=1853
+[15:30:57.022] INFO  [trace=a3f9c2b2] WS frame received: action=fetch_history chat_id=7 limit=20
+[15:30:57.099] INFO  [trace=a3f9c2b2] Forwarded REST GET /api/v1/chats/7/messages?limit=20, status=200, latency=74ms
+[15:30:58.012] INFO  [trace=8b2e7c4a] WS frame received: action=send_message chat_id=18 user_id=6650
+[15:30:58.110] INFO  [trace=8b2e7c4a] Forwarded REST POST /api/v1/messages, status=201, latency=95ms
+[15:30:58.113] INFO  [trace=8b2e7c4a] WS frame sent: {"event":"message_ack","msg_id":8817,"chat_id":18}
+[15:30:59.118] INFO  [trace=sys-hb-7749] WS heartbeat broadcast cycle started targets=1854
+[15:30:59.412] INFO  [trace=sys-hb-7749] WS heartbeat broadcast cycle finished elapsed=294ms ok=1852 dropped=2
+[15:31:00.044] INFO  [trace=sys-hc-0016] healthcheck OK uptime=412378s active_connections=1854
+[15:31:01.298] INFO  [trace=9f3e2a8c] WS frame received: action=fetch_chats user_id=4471
+[15:31:01.351] INFO  [trace=9f3e2a8c] Forwarded REST GET /api/v1/chats?user_id=4471, status=200, latency=50ms
+[15:31:02.012] INFO  [trace=4e8c5b2d] WS frame received: action=mark_read chat_id=33 last_msg=8801
+[15:31:02.060] INFO  [trace=4e8c5b2d] Forwarded REST POST /api/v1/chats/33/read, status=204, latency=45ms
+[15:31:03.198] INFO  [trace=sys-hc-0017] healthcheck OK uptime=412381s active_connections=1854
+[15:31:04.012] INFO  [trace=c8a1e5f6] WS frame received: action=typing chat_id=99 user_id=8821
+[15:31:04.014] DEBUG [trace=c8a1e5f6] Typing indicator broadcast ok recipients=3
+[15:31:05.220] INFO  [trace=sys-bg-0014] Idle WS connection ping ok pinged=1854 timed_out=2
+[15:31:06.018] INFO  [trace=sys-hb-7750] WS heartbeat broadcast cycle started targets=1852
+[15:31:06.310] INFO  [trace=sys-hb-7750] WS heartbeat broadcast cycle finished elapsed=292ms ok=1850 dropped=2
+[15:31:07.118] INFO  [trace=sys-hc-0018] healthcheck OK uptime=412385s active_connections=1852
+[15:31:08.018] INFO  [trace=d4c7b9e1] WS frame received: action=fetch_history chat_id=8 limit=20
+[15:31:08.090] INFO  [trace=d4c7b9e1] Forwarded REST GET /api/v1/chats/8/messages?limit=20, status=200, latency=70ms
+[15:31:09.220] WARN  [trace=sys-mtr-2203] metrics flush slow latency=901ms exporter=otlp endpoint=otel-collector:4317
+[15:31:10.045] INFO  [trace=b7e4d093] WS frame received: action=register email=bob@corp.com display_name="Bob N."
+[15:31:10.156] WARN  [trace=b7e4d093] Forwarded REST POST /api/v1/register, status=409, latency=108ms
+[15:31:10.159] INFO  [trace=b7e4d093] WS frame sent: {"event":"register_failed","code":409,"msg":"Email already registered"}
+[15:31:11.220] INFO  [trace=sys-hc-0019] healthcheck OK uptime=412389s active_connections=1853
+[15:31:12.018] INFO  [trace=8b2e7c4a] WS frame received: action=mark_read chat_id=18 last_msg=8817
+[15:31:12.067] INFO  [trace=8b2e7c4a] Forwarded REST POST /api/v1/chats/18/read, status=204, latency=46ms
+[15:31:13.118] INFO  [trace=sys-hb-7751] WS heartbeat broadcast cycle started targets=1853
+[15:31:13.412] INFO  [trace=sys-hb-7751] WS heartbeat broadcast cycle finished elapsed=294ms ok=1851 dropped=2
+[15:31:14.220] INFO  [trace=sys-hc-0020] healthcheck OK uptime=412392s active_connections=1853
+[15:31:15.012] INFO  [trace=6d9a3f1e] WS frame received: action=typing chat_id=18 user_id=6650
+[15:31:15.014] DEBUG [trace=6d9a3f1e] Typing indicator broadcast ok recipients=4
+[15:31:16.018] INFO  [trace=f0d1a4c9] WS frame received: action=send_message chat_id=12 user_id=8821
+[15:31:16.119] INFO  [trace=f0d1a4c9] Forwarded REST POST /api/v1/messages, status=201, latency=98ms
+[15:31:16.122] INFO  [trace=f0d1a4c9] WS frame sent: {"event":"message_ack","msg_id":8818,"chat_id":12}
+[15:31:17.220] INFO  [trace=sys-hc-0021] healthcheck OK uptime=412395s active_connections=1853
+[15:31:18.044] INFO  [trace=a3f9c2b0] WS frame received: action=search query="annual budget" chat_id=null
+[15:31:18.198] INFO  [trace=a3f9c2b0] Forwarded REST GET /api/v1/search?q=annual+budget, status=200, latency=151ms
+[15:31:19.018] INFO  [trace=sys-bg-0015] WS auth-key cache reload triggered
+[15:31:19.061] INFO  [trace=sys-bg-0015] WS auth-key cache reload ok kids_loaded=4
+[15:31:20.118] INFO  [trace=sys-hb-7752] WS heartbeat broadcast cycle started targets=1854
+[15:31:20.412] INFO  [trace=sys-hb-7752] WS heartbeat broadcast cycle finished elapsed=294ms ok=1852 dropped=2
+[15:31:21.220] INFO  [trace=sys-hc-0022] healthcheck OK uptime=412399s active_connections=1854
+[15:31:22.018] INFO  [trace=4e8c5b2d] WS frame received: action=fetch_history chat_id=33 limit=50
+[15:31:22.099] INFO  [trace=4e8c5b2d] Forwarded REST GET /api/v1/chats/33/messages?limit=50, status=200, latency=78ms
+[15:31:23.220] INFO  [trace=9f3e2a8c] WS frame received: action=presence_ping user_id=4471
+[15:31:23.221] DEBUG [trace=9f3e2a8c] Presence updated in cache (no upstream call)
+[15:31:24.118] INFO  [trace=sys-hc-0023] healthcheck OK uptime=412402s active_connections=1854
+[15:31:25.018] INFO  [trace=b7e4d094] WS frame received: action=login email=boob@corp.com
+[15:31:25.142] WARN  [trace=b7e4d094] Forwarded REST POST /api/v1/login, status=401, latency=121ms
+[15:31:25.145] INFO  [trace=b7e4d094] WS frame sent: {"event":"login_failed","code":401,"msg":"Invalid credentials"}
+[15:31:26.118] INFO  [trace=sys-hb-7753] WS heartbeat broadcast cycle started targets=1854
+[15:31:26.412] INFO  [trace=sys-hb-7753] WS heartbeat broadcast cycle finished elapsed=294ms ok=1852 dropped=2
+[15:31:27.220] INFO  [trace=sys-hc-0024] healthcheck OK uptime=412405s active_connections=1854
+[15:31:28.018] INFO  [trace=c8a1e5f8] WS frame received: action=mark_read chat_id=42 last_msg=8814
+[15:31:28.066] INFO  [trace=c8a1e5f8] Forwarded REST POST /api/v1/chats/42/read, status=204, latency=45ms
+[15:31:29.220] INFO  [trace=8b2e7c4a] WS frame received: action=fetch_chats user_id=6650
+[15:31:29.272] INFO  [trace=8b2e7c4a] Forwarded REST GET /api/v1/chats?user_id=6650, status=200, latency=49ms
+[15:31:30.118] INFO  [trace=sys-hc-0025] healthcheck OK uptime=412408s active_connections=1854
+[15:31:31.018] INFO  [trace=6d9a3f1e] WS frame received: action=send_message chat_id=18 user_id=6650
+[15:31:31.119] INFO  [trace=6d9a3f1e] Forwarded REST POST /api/v1/messages, status=201, latency=98ms
+[15:31:32.220] INFO  [trace=sys-bg-0016] Geo-router refresh started peers=12
+[15:31:32.481] INFO  [trace=sys-bg-0016] Geo-router refresh ok latency_avg=18ms latency_p99=44ms
+[15:31:33.118] INFO  [trace=sys-hb-7754] WS heartbeat broadcast cycle started targets=1855
+[15:31:33.412] INFO  [trace=sys-hb-7754] WS heartbeat broadcast cycle finished elapsed=294ms ok=1853 dropped=2
+[15:31:34.118] INFO  [trace=sys-hc-0026] healthcheck OK uptime=412412s active_connections=1855
+[15:31:35.018] INFO  [trace=f0d1a4c9] WS frame received: action=fetch_history chat_id=12 limit=20
+[15:31:35.090] INFO  [trace=f0d1a4c9] Forwarded REST GET /api/v1/chats/12/messages?limit=20, status=200, latency=70ms
+[15:31:36.220] INFO  [trace=4e8c5b2d] WS frame received: action=typing chat_id=33 user_id=2199
+[15:31:36.222] DEBUG [trace=4e8c5b2d] Typing indicator broadcast ok recipients=2
+[15:31:37.118] INFO  [trace=sys-hc-0027] healthcheck OK uptime=412415s active_connections=1855
+[15:31:38.018] INFO  [trace=a3f9c2b2] WS frame received: action=mark_read chat_id=7 last_msg=8809
+[15:31:38.067] INFO  [trace=a3f9c2b2] Forwarded REST POST /api/v1/chats/7/read, status=204, latency=46ms
+[15:31:39.118] INFO  [trace=sys-hb-7755] WS heartbeat broadcast cycle started targets=1855
+[15:31:39.412] INFO  [trace=sys-hb-7755] WS heartbeat broadcast cycle finished elapsed=294ms ok=1853 dropped=2
+[15:31:40.018] INFO  [trace=c8a1e5f7] WS frame received: action=send_message chat_id=42 user_id=8821 payload_size=312B
+[15:31:41.118] INFO  [trace=sys-hc-0028] healthcheck OK uptime=412418s active_connections=1855
+[15:31:42.018] INFO  [trace=9f3e2a8c] WS frame received: action=fetch_history chat_id=21 limit=20
+[15:31:42.092] INFO  [trace=9f3e2a8c] Forwarded REST GET /api/v1/chats/21/messages?limit=20, status=200, latency=72ms
+[15:31:43.220] INFO  [trace=d4c7b9e1] WS frame received: action=presence_ping user_id=8821
+[15:31:43.221] DEBUG [trace=d4c7b9e1] Presence updated in cache (no upstream call)
+[15:31:44.118] INFO  [trace=sys-hc-0029] healthcheck OK uptime=412422s active_connections=1855
+[15:31:45.018] INFO  [trace=8b2e7c4a] WS frame received: action=typing chat_id=18 user_id=6650
+[15:31:45.020] DEBUG [trace=8b2e7c4a] Typing indicator broadcast ok recipients=4
+[15:31:46.118] INFO  [trace=sys-hb-7756] WS heartbeat broadcast cycle started targets=1855
+[15:31:46.412] INFO  [trace=sys-hb-7756] WS heartbeat broadcast cycle finished elapsed=294ms ok=1853 dropped=2
+[15:31:47.118] INFO  [trace=sys-hc-0030] healthcheck OK uptime=412425s active_connections=1855
+[15:31:48.220] INFO  [trace=6d9a3f1e] WS frame received: action=mark_read chat_id=18 last_msg=8816
+[15:31:48.270] INFO  [trace=6d9a3f1e] Forwarded REST POST /api/v1/chats/18/read, status=204, latency=46ms
+[15:31:49.018] INFO  [trace=sys-bg-0017] Stale connection sweeper started
+[15:31:49.142] INFO  [trace=sys-bg-0017] Stale connection sweeper finished closed=3 inactive_threshold=120s
+[15:31:50.022] ERROR [trace=c8a1e5f7] Forwarded REST POST /api/v1/messages, status=504, latency=10004ms
+[15:31:50.025] INFO  [trace=c8a1e5f7] WS frame sent: {"event":"error","code":504,"msg":"Gateway Timeout"}
+[15:31:50.118] INFO  [trace=sys-hc-0031] healthcheck OK uptime=412428s active_connections=1854
+[15:31:51.018] INFO  [trace=4e8c5b2d] WS frame received: action=fetch_chats user_id=2199
+[15:31:51.071] INFO  [trace=4e8c5b2d] Forwarded REST GET /api/v1/chats?user_id=2199, status=200, latency=49ms
+[15:31:52.018] INFO  [trace=sys-hb-7757] WS heartbeat broadcast cycle started targets=1853
+[15:31:52.310] INFO  [trace=sys-hb-7757] WS heartbeat broadcast cycle finished elapsed=292ms ok=1851 dropped=2
+[15:31:53.118] INFO  [trace=sys-hc-0032] healthcheck OK uptime=412431s active_connections=1853
+[15:31:54.018] INFO  [trace=f0d1a4c9] WS frame received: action=mark_read chat_id=12 last_msg=8818
+[15:31:54.067] INFO  [trace=f0d1a4c9] Forwarded REST POST /api/v1/chats/12/read, status=204, latency=46ms
+[15:31:55.220] INFO  [trace=sys-bg-0018] Background presence sync started shards=8
+[15:31:55.481] INFO  [trace=sys-bg-0018] Background presence sync ok updated=4012 elapsed=261ms
+[15:31:56.118] INFO  [trace=sys-hc-0033] healthcheck OK uptime=412434s active_connections=1853
+[15:31:57.018] INFO  [trace=c8a1e5f6] WS frame received: action=fetch_history chat_id=99 limit=20
+[15:31:57.094] INFO  [trace=c8a1e5f6] Forwarded REST GET /api/v1/chats/99/messages?limit=20, status=200, latency=74ms
+[15:31:58.018] INFO  [trace=9f3e2a8c] WS frame received: action=typing chat_id=21 user_id=4471
+[15:31:58.020] DEBUG [trace=9f3e2a8c] Typing indicator broadcast ok recipients=3
+[15:31:59.018] INFO  [trace=sys-hb-7758] WS heartbeat broadcast cycle started targets=1853
+[15:31:59.310] INFO  [trace=sys-hb-7758] WS heartbeat broadcast cycle finished elapsed=292ms ok=1851 dropped=2
+[15:32:00.018] INFO  [trace=sys-hc-0034] healthcheck OK uptime=412438s active_connections=1853
